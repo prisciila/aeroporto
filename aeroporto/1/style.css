@@ -1,0 +1,74 @@
+:root {
+    --primary: #6fa0e0;
+    --secondary: #7480c4;
+    --danger: #ff4b2b;
+    --success: #00d81d;
+    --bg-dark: #4d6499;
+}
+
+body {
+    margin: 0; font-family: 'Inter', sans-serif;
+    background-color: var(--bg-dark);
+    color: white; overflow: hidden;
+}
+
+/* Painel Moderno (Glassmorphism) */
+.dashboard {
+    display: flex; justify-content: space-between; align-items: center;
+    padding: 0 40px; height: 120px;
+    background: rgba(30, 41, 59, 0.7);
+    backdrop-filter: blur(15px);
+    border-bottom: 1px solid rgba(255,255,255,0.1);
+    position: relative; z-index: 10;
+}
+
+.brand h1 { font-size: 1.2rem; letter-spacing: 2px; }
+.brand span { color: var(--primary); }
+
+.telemetry { display: flex; gap: 30px; }
+.card { text-align: left; min-width: 100px; }
+.card small { color: #94a3b8; font-size: 0.7rem; display: block; margin-bottom: 4px; }
+.card span { font-size: 1.3rem; font-weight: bold; font-family: 'Monaco', monospace; }
+.unit { font-size: 0.8rem; color: var(--primary); margin-left: 4px; }
+
+/* Botões Estilizados */
+.btn {
+    padding: 12px 28px; border-radius: 8px; border: none; 
+    font-weight: bold; cursor: pointer; transition: 0.4s;
+    text-transform: uppercase; letter-spacing: 1px;
+}
+.takeoff { background: linear-gradient(45deg, #00b09b, #96c93d); color: white; box-shadow: 0 4px 15px rgba(0,176,155,0.3); }
+.land { background: linear-gradient(45deg, #ff416c, #ff4b2b); color: white; box-shadow: 0 4px 15px rgba(255,65,108,0.3); }
+.btn:hover:not(.disabled) { transform: translateY(-3px); filter: brightness(1.2); }
+.disabled { opacity: 0.3; cursor: not-allowed; filter: grayscale(1); }
+
+/* Cenário */
+.world {
+    height: calc(100vh - 120px);
+    background: linear-gradient(to bottom, #4b87af,#6084b9, #4c668b);
+    position: relative;
+}
+
+#aviao {
+    position: absolute; width: 120px; bottom: 30px; left: 5%;
+    transition: all 5s cubic-bezier(0.45, 0.05, 0.55, 0.95);
+    filter: drop-shadow(0 10px 15px rgba(0,0,0,0.5));
+}
+
+.airport {
+    position: absolute; bottom: 0; width: 200px; height: 30px;
+    background: #1e293b; border-top: 4px solid #fff;
+    display: flex; align-items: center; justify-content: center; font-size: 0.7rem;
+}
+.start { left: 0; border-right: 4px dashed yellow; }
+.end { right: 0; border-left: 4px dashed yellow; }
+
+/* Nuvens Animadas */
+.cloud { position: absolute; font-size: 3rem; opacity: 0.2; animation: float 20s infinite linear; }
+@keyframes float {
+    from { transform: translateX(100vw); }
+    to { transform: translateX(-100px); }
+}
+.c1 { top: 10%; animation-duration: 25s; }
+.c2 { top: 30%; animation-duration: 18s; animation-delay: 2s; }
+.c3 { top: 50%; animation-duration: 30s; }
