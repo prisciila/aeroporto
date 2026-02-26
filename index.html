@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <title>Smart Airport Console</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <!-- PAINEL DE COMANDO (TOP) -->
+    <nav class="dashboard">
+        <div class="brand">
+            <div class="radar-dot"></div>
+            <h1>AIR CONTROL <span>PRO</span></h1>
+        </div>
+
+        <div class="telemetry">
+            <div class="card">
+                <small>VOO</small>
+                <span id="info-codigo">---</span>
+            </div>
+            <div class="card">
+                <small>STATUS</small>
+                <span id="info-status">STANDBY</span>
+            </div>
+            <div class="card">
+                <small>ALTITUDE</small>
+                <span id="info-altitude">0</span><span class="unit">ft</span>
+            </div>
+            <div class="card">
+                <small>DESTINO</small>
+                <span id="info-destino">---</span>
+            </div>
+        </div>
+
+        <div class="actions">
+            <button id="btn-decolar" class="btn takeoff" onclick="meuVoo.decolar()">Decolar</button>
+            <button id="btn-pousar" class="btn land disabled" onclick="meuVoo.pousar()">Pousar</button>
+        </div>
+    </nav>
+
+    <!-- CENÁRIO DE VOO -->
+    <main class="world">
+        <!-- Camada de Nuvens Animadas -->
+        <div class="cloud c1">☁️</div>
+        <div class="cloud c2">☁️</div>
+        <div class="cloud c3">☁️</div>
+
+        <!-- Avião -->
+        <img id="aviao" src="https://static.vecteezy.com/system/resources/thumbnails/037/277/866/small/flying-airplane-isolated-on-background-3d-rendering-illustration-free-png.png" alt="Avião">
+        
+        <!-- Pistas -->
+        <div class="airport start"><span>GRU - ORIGEM</span></div>
+        <div class="airport end"><span>GIG - DESTINO</span></div>
+    </main>
+
+    <script src="script.js"></script>
+</body>
+</html>
